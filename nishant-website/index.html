@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nishant Acharya - Digital Marketing Expert | Butwal</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+  body { background: #f4f6f9; color: #333; line-height: 1.6; }
+  
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white; padding: 60px 20px; text-align: center;
+  }
+  header h1 { font-size: 2.5em; margin-bottom: 10px; }
+  header p { font-size: 1.2em; opacity: 0.9; }
+  .profile-pic {
+    width: 150px; height: 150px; border-radius: 50%;
+    border: 5px solid white; margin-bottom: 20px;
+    background: #ddd; display: inline-block;
+    background-image: url('your-photo.jpg');
+    background-size: cover; background-position: center;
+  }
+  
+  /* Navigation */
+  nav {
+    background: #2c3e50; padding: 15px; text-align: center;
+    position: sticky; top: 0; z-index: 100;
+  }
+  nav a { color: white; text-decoration: none; margin: 0 15px; font-weight: bold; }
+  nav a:hover { color: #f39c12; }
+  
+  /* Sections */
+  section {
+    max-width: 1100px; margin: 40px auto; padding: 30px;
+    background: white; border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  }
+  section h2 {
+    color: #2c3e50; margin-bottom: 20px;
+    border-bottom: 3px solid #667eea; padding-bottom: 10px;
+  }
+  
+  /* About */
+  .about-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 30px; align-items: center; }
+  @media(max-width: 768px) { .about-grid { grid-template-columns: 1fr; } }
+  
+  /* ===== EXPANDABLE SERVICES ===== */
+  .services-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+  }
+  .service-card {
+    background: #f8f9fa; border-radius: 12px; overflow: hidden;
+    border-left: 5px solid #667eea; transition: all 0.3s;
+    cursor: pointer; position: relative;
+  }
+  .service-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+  }
+  .service-card.active {
+    border-left-color: #f39c12;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+  }
+  
+  .service-header {
+    padding: 25px 20px; display: flex;
+    align-items: center; gap: 15px;
+  }
+  .service-icon {
+    width: 55px; height: 55px; background: linear-gradient(135deg, #667eea, #764ba2);
+    border-radius: 12px; display: flex; align-items: center;
+    justify-content: center; font-size: 26px; flex-shrink: 0;
+  }
+  .service-title h3 { color: #2c3e50; font-size: 1.15em; margin-bottom: 4px; }
+  .service-title p { color: #7f8c8d; font-size: 0.85em; }
+  .service-arrow {
+    margin-left: auto; font-size: 20px; color: #667eea;
+    transition: transform 0.3s;
+  }
+  .service-card.active .service-arrow { transform: rotate(180deg); }
+  
+  .service-detail {
+    max-height: 0; overflow: hidden; transition: max-height 0.4s ease-out;
+    background: white;
+  }
+  .service-card.active .service-detail {
+    max-height: 1500px; /* enough for content */
+  }
+  
+  .service-content {
+    padding: 0 20px 25px 20px; border-top: 1px solid #eee;
+  }
+  .detail-section { margin-top: 18px; }
+  .detail-section h4 {
+    color: #667eea; font-size: 0.95em; margin-bottom: 8px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .detail-section p, .detail-section ul {
+    color: #555; font-size: 0.9em; line-height: 1.7;
+  }
+  .detail-section ul {
+    list-style: none; padding-left: 5px;
+  }
+  .detail-section ul li {
+    padding: 5px 0; padding-left: 22px; position: relative;
+  }
+  .detail-section ul li::before {
+    content: "✓"; position: absolute; left: 0;
+    color: #2ecc71; font-weight: bold;
+  }
+  .highlight-box {
+    background: #fff8e1; border-left: 4px solid #f39c12;
+    padding: 12px 15px; margin-top: 15px; border-radius: 0 8px 8px 0;
+    font-size: 0.9em; color: #6c5a2b;
+  }
+  .highlight-box strong { color: #92400e; }
+  
+  /* Packages */
+  .packages-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .package {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    padding: 30px; border-radius: 10px; text-align: center;
+  }
+  .package.popular {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white; transform: scale(1.05);
+  }
+  .package h3 { font-size: 1.5em; margin-bottom: 15px; }
+  .package .price { font-size: 2em; font-weight: bold; margin: 15px 0; }
+  .package ul { list-style: none; text-align: left; margin: 20px 0; }
+  .package ul li { padding: 8px 0; }
+  .package ul li::before { content: "✓ "; color: #2ecc71; font-weight: bold; }
+  .package.popular ul li::before { color: #ffeb3b; }
+  .btn {
+    background: #f39c12; color: white; padding: 12px 30px;
+    border: none; border-radius: 25px; cursor: pointer;
+    font-size: 1em; font-weight: bold; text-decoration: none;
+    display: inline-block; margin-top: 10px;
+  }
+  .btn:hover { background: #e67e22; }
+  
+  /* Certificate */
+  .certificate-box { text-align: center; padding: 20px; background: #fff8e1; border-radius: 10px; }
+  .certificate-box img { max-width: 100%; border: 3px solid #f39c12; border-radius: 8px; margin-top: 15px; }
+  
+  /* Form */
+  form { display: grid; gap: 15px; max-width: 600px; margin: 0 auto; }
+  form input, form select, form textarea {
+    padding: 12px; border: 2px solid #ddd; border-radius: 8px; font-size: 1em;
+  }
+  form input:focus, form select:focus, form textarea:focus { border-color: #667eea; outline: none; }
+  form label { font-weight: bold; color: #2c3e50; }
+  
+  /* Footer */
+  footer {
+    background: #2c3e50; color: white; text-align: center;
+    padding: 30px 20px; margin-top: 40px;
+  }
+  footer a { color: #f39c12; text-decoration: none; margin: 0 10px; }
+  .contact-info { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; margin-top: 15px; }
+  .whatsapp-btn {
+    background: #25d366; color: white; padding: 15px 30px;
+    border-radius: 30px; text-decoration: none; font-weight: bold;
+    display: inline-block; margin: 10px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="profile-pic"></div>
+  <h1>Nishant Acharya</h1>
+  <p>Digital Marketing Expert | Helping Local Businesses Grow in Butwal</p>
+  <p style="margin-top:10px;">📍 Butwal-16, Rupandehi, Nepal</p>
+</header>
+
+<nav>
+  <a href="#about">About</a>
+  <a href="#services">Services</a>
+  <a href="#packages">Packages</a>
+  <a href="#certificate">Certificate</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<!-- About Section -->
+<section id="about">
+  <h2>About Me</h2>
+  <div class="about-grid">
+    <div>
+      <div style="width:200px; height:200px; background:#ddd; border-radius:10px; background-image:url('your-photo.jpg'); background-size:cover; margin:0 auto;"></div>
+    </div>
+    <div>
+      <h3>Hello, I am Nishant Acharya</h3>
+      <p style="margin:10px 0;">I help local businesses in Butwal grow their presence online through Google Maps, WhatsApp Business, social media, and professional design services.</p>
+      <p style="margin:10px 0;"><strong>📚 Education:</strong> Currently in Grade 12</p>
+      <p style="margin:10px 0;"><strong>🎓 Certified:</strong> 2-Month Digital Marketing Internship (HUB IT Training & Solution)</p>
+      <p style="margin:10px 0;"><strong>📍 Location:</strong> Butwal-16, Rupandehi</p>
+      <p style="margin:10px 0;"><strong>📱 WhatsApp:</strong> 9867199781</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES SECTION WITH EXPANDABLE CARDS ===== -->
+<section id="services">
+  <h2>My Services</h2>
+  <p style="margin-bottom:25px; color:#666;">👆 <strong>Click on any service</strong> below to see why it is important and how it helps your business grow.</p>
+  
+  <div class="services-grid">
+    
+    <!-- Service 1: Google Business Profile -->
+    <div class="service-card" onclick="toggleService(this)">
+      <div class="service-header">
+        <div class="service-icon">📍</div>
+        <div class="service-title">
+          <h3>Google Business Profile</h3>
+          <p>Get found on Google Maps</p>
+        </div>
+        <div class="service-arrow">▼</div>
+      </div>
+      <div class="service-detail">
+        <div class="service-content">
+          <div class="detail-section">
+            <h4>🤔 Why is it necessary?</h4>
+            <p>When someone searches <strong>"mobile shop near me"</strong> or <strong>"best restaurant in Butwal"</strong> on Google, businesses with a Google Business Profile appear first. Without it, your shop is invisible to thousands of potential customers.</p>
+          </div>
+          
+          <div class="detail-section">
+            <h4>⚙️ How does it work?</h4>
+            <ul>
+              <li>I create/claim your business on Google Maps</li>
+              <li>Add correct name, address, phone, and business hours</li>
+              <li>Upload professional photos of your shop</li>
+              <li>Write SEO-friendly description in English + Nepali</li>
+              <li>Verify your location so Google trusts your business</li>
+            </ul>
+          </div>
+          
+          <div class="detail-section">
+            <h4>📈 Importance in Today's Business</h4>
+            <p>Over <strong>80% of customers</strong> search online before visiting a shop. In Butwal, areas like Milan Chowk, Kalikanagar, and Traffic Chowk have hundreds of shops competing. The ones on Google Maps get more foot traffic. It is completely <strong>FREE advertising</strong> from Google.</p>
+          </div>
+          
+          <div class="highlight-box">
+            <strong>💡 Example:</strong> A customer in Devinagar searches "hardware store near me" — if your profile is set up, they see your location, photos, and call you directly. Without it, they go to your competitor.
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Service 2: WhatsApp Business -->
+    <div class="service-card" onclick="toggleService(this)">
+      <div class="service-header">
+        <div class="service-icon">💬</div>
+        <div class="service-title">
+          <h3>WhatsApp Business Setup</h3>
+          <p>Professional customer communication</p>
+        </div>
+        <div class="service-arrow">▼</div>
+      </div>
+      <div class="service-detail">
+        <div class="service-content">
+          <div class="detail-section">
+            <h4>🤔 Why is it necessary?</h4>
+            <p>In Nepal, almost every customer uses WhatsApp. But most shop owners use <strong>personal WhatsApp</strong> which looks unprofessional and misses important business features like product catalogs and auto-replies.</p>
+          </div>
+          
+          <div class="detail-section">
+            <h4>⚙️ How does it work?</h4>
+            <ul>
+              <li>Convert your normal WhatsApp to WhatsApp Business</li>
+              <li>Create professional business profile with logo, hours, and description</li>
+              <li>Set up <strong>Product Catalog</strong> (customers see prices without asking)</li>
+              <li>Add <strong>Auto-Greeting Message</strong> for new customers</li>
+              <li>Create <strong>Quick Replies</strong> for common questions</li>
+              <li>Set <strong>Away Message</strong> when shop is closed</li>
+            </ul>
+          </div>
+          
+          <div class="detail-section">
+            <h4>📈 Importance in Today's Business</h4>
+            <p>Customers prefer messaging over calling. With WhatsApp Business, you can take orders, share your catalog, and reply faster — even while you are busy with other customers. It builds <strong>trust and professionalism</strong>.</p>
+          </div>
+          
+          <div class="highlight-box">
+            <strong>💡 Example:</strong> A customer messages you at 9 PM asking "What time do you open?" — Auto-reply instantly answers: "Namaste! We open at 9 AM. Visit us at Milan Chowk, Butwal."
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Service 3: Facebook Page -->
+    <div class="service-card" onclick="toggleService(this)">
+      <div class="service-header">
+        <div class="service-icon">📘</div>
+        <div class="service-title">
+          <h3>Facebook Page Management</h3>
+          <p>Build your online presence</p>
+        </div>
+        <div class="service-arrow">▼</div>
+      </div>
+      <div class="service-detail">
+        <div class="service-content">
+          <div class="detail-section">
+            <h4>🤔 Why is it necessary?</h4>
+            <p>Facebook is still the most used social media in Nepal. Local Facebook groups like <strong>"Butwal Buy & Sell"</strong> have thousands of members. A proper Facebook Page makes your business look established and trustworthy.</p>
+          </div>
+          
+          <div class="detail-section">
+            <h4>⚙️ How does it work?</h4>
+            <ul>
+              <li>Create or optimize your Facebook Business Page</li>
+              <li>Design professional profile picture and cover photo</li>
+              <li>Write complete About/Bio section with contact info</li>
+              <li>Add location, hours, and services</li>
+              <li>Create first 5 professional posts to look active</li>
+              <li>Link your WhatsApp and phone number</li>
+            </ul>
+          </div>
+          
+          <div class="detail-section">
+            <h4>📈 Importance in Today's Business</h4>
+            <p>Before visiting a new shop, customers check its Facebook page. If your page has no posts, no photos, and wrong information, customers think your business is closed or unprofessional. A good page brings <strong>free organic customers</strong>.</p>
+          </div>
+          
+          <div class="highlight-box">
+            <strong>💡 Example:</strong> A student searches for "coaching center in Butwal" on Facebook. Your page has photos, reviews, and recent posts about new batches — they immediately message you.
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Service 4: Poster Design -->
+    <div class="service-card" onclick="toggleService(this)">
+      <div class="service-header">
+        <div class="service-icon">🎨</div>
+        <div class="service-title">
+          <h3>Poster & Graphic Design</h3>
+          <p>Professional visual content</p>
+        </div>
+        <div class="service-arrow">▼</div>
+      </div>
+      <div class="service-detail">
+        <div class="service-content">
+          <div class="detail-section">
+            <h4>🤔 Why is it necessary?</h4>
+            <p>Every business needs posters for <strong>Dashain offers, New Year sales, price lists, menus, and announcements</strong>. A blurry or badly designed poster makes your business look cheap. Professional design attracts more customers.</p>
+          </div>
+          
+          <div class="detail-section">
+            <h4>⚙️ How does it work?</h4>
+            <ul>
+              <li>I design posters using professional tools (Canva Pro)</li>
+              <li>Match your brand colors and style</li>
+              <li>Create festival offers, price lists, menus, and banners</li>
+              <li>Optimize size for WhatsApp, Facebook, and printing</li>
+              <li>Deliver in high-quality JPG/PNG format</li>
+            </ul>
+          </div>
+          
+          <div class="detail-section">
+            <h4>📈 Importance in Today's Business</h4>
+            <p>In Butwal's competitive market, visual content decides whether a customer enters your shop or walks past. A beautiful poster shared on WhatsApp Status and Facebook can bring <strong>50+ extra customers</strong> during festivals.</p>
+          </div>
+          
+          <div class="highlight-box">
+            <strong>💡 Example:</strong> You run a clothing store. Before Dashain, I create a "Dashain Offer 20% Off" poster. You share it on WhatsApp Status — your regular customers forward it to relatives. Sales double.
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Service 5: Google Review System -->
+    <div class="service-card" onclick="toggleService(this)">
+      <div class="service-header">
+        <div class="service-icon">⭐</div>
+        <div class="service-title">
+          <h3>Google Review System</h3>
+          <p>Build trust with reviews</p>
+        </div>
+        <div class="service-arrow">▼</div>
+      </div>
+      <div class="service-detail">
+        <div class="service-content">
+          <div class="detail-section">
+            <h4>🤔 Why is it necessary?</h4>
+            <p><strong>84% of people trust online reviews</strong> as much as personal recommendations. If your business has no reviews, customers choose your competitor who has 20+ five-star reviews. Reviews are the new word-of-mouth.</p>
+          </div>
+          
+          <div class="detail-section">
+            <h4>⚙️ How does it work?</h4>
+            <ul>
+              <li>I create a custom QR code linked to your Google review page</li>
+              <li>Print a small card: "Scan to Review Us"</li>
+              <li>Place the card at your cash counter or hand it to happy customers</li>
+              <li>Customers scan → directly opens Google review box</li>
+              <li>They give 5 stars in 10 seconds</li>
+            </ul>
+          </div>
+          
+          <div class="detail-section">
+            <h4>📈 Importance in Today's Business</h4>
+            <p>Google ranks businesses with more reviews HIGHER on Maps. A shop with 50 reviews appears above a shop with 2 reviews — even if the second shop is better. Reviews also convince undecided customers to visit you.</p>
+          </div>
+          
+          <div class="highlight-box">
+            <strong>💡 Example:</strong> Two mobile shops in Kalikanagar. Shop A has 3 reviews. Shop B (your shop) has 45 reviews with 4.8 stars. A new customer will 100% visit Shop B first.
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Service 6: Social Media Marketing -->
+    <div class="service-card" onclick="toggleService(this)">
+      <div class="service-header">
+        <div class="service-icon">📱</div>
+        <div class="service-title">
+          <h3>Social Media Marketing</h3>
+          <p>Grow your brand online</p>
+        </div>
+        <div class="service-arrow">▼</div>
+      </div>
+      <div class="service-detail">
+        <div class="service-content">
+          <div class="detail-section">
+            <h4>🤔 Why is it necessary?</h4>
+            <p>Your competitors are already on social media. Young customers in Butwal (students, professionals) spend hours on Instagram and Facebook. If you are not visible there, you are losing the biggest customer segment.</p>
+          </div>
+          
+          <div class="detail-section">
+            <h4>⚙️ How does it work?</h4>
+            <ul>
+              <li>Create content strategy for your business type</li>
+              <li>Design regular posts (offers, products, behind-the-scenes)</li>
+              <li>Optimize posting times for maximum reach</li>
+              <li>Use local hashtags like #Butwal #Rupandehi #ButwalBusiness</li>
+              <li>Engage with comments and messages professionally</li>
+            </ul>
+          </div>
+          
+          <div class="detail-section">
+            <h4>📈 Importance in Today's Business</h4>
+            <p>Social media is not just for big brands. A local salon in Butwal can get 100+ appointment bookings through Instagram DMs. A restaurant can fill tables by posting today's special on Facebook. It turns <strong>followers into paying customers</strong>.</p>
+          </div>
+          
+          <div class="highlight-box">
+            <strong>💡 Example:</strong> You run a cafe. I help you post a photo of your special momo every evening at 6 PM. Hungry students scrolling Instagram see it, check your location, and visit within an hour.
+          </div>
+        </div>
+      </div>
+    </div>
+    
+  </div>
+</section>
+
+<!-- Packages Section -->
+<section id="packages">
+  <h2>Choose Your Package</h2>
+  <div class="packages-grid">
+    
+    <div class="package">
+      <h3>🌱 Starter Pack</h3>
+      <div class="price">Rs. 1,500</div>
+      <ul>
+        <li>Google Business Profile Setup</li>
+        <li>WhatsApp Business Setup</li>
+        <li>3 Professional Posters</li>
+        <li>Basic Facebook Page</li>
+      </ul>
+      <a href="#contact" class="btn" onclick="selectPackage('Starter Pack - Rs. 1,500')">Order Now</a>
+    </div>
+    
+    <div class="package popular">
+      <h3>⭐ Business Pack</h3>
+      <div class="price">Rs. 3,000</div>
+      <ul>
+        <li>Everything in Starter</li>
+        <li>5 Professional Posters</li>
+        <li>Full Facebook Page Setup</li>
+        <li>Google Review QR Code</li>
+        <li>WhatsApp Catalog (10 items)</li>
+        <li>1 Month WhatsApp Support</li>
+      </ul>
+      <a href="#contact" class="btn" onclick="selectPackage('Business Pack - Rs. 3,000')">Order Now</a>
+    </div>
+    
+    <div class="package">
+      <h3>🚀 Premium Pack</h3>
+      <div class="price">Rs. 5,000</div>
+      <ul>
+        <li>Everything in Business Pack</li>
+        <li>10 Professional Posters</li>
+        <li>1 Short Reel Video</li>
+        <li>Instagram Business Setup</li>
+        <li>30 Days Support</li>
+        <li>Marketing Strategy Plan</li>
+      </ul>
+      <a href="#contact" class="btn" onclick="selectPackage('Premium Pack - Rs. 5,000')">Order Now</a>
+    </div>
+    
+  </div>
+</section>
+
+<!-- Certificate Section -->
+<section id="certificate">
+  <h2>My Certificate</h2>
+  <div class="certificate-box">
+    <p><strong>Digital Marketing Certification</strong></p>
+    <p>HUB IT Training & Solution, Butwal | April 16, 2025 - June 17, 2025</p>
+    <img src="certificate.jpg" alt="Digital Marketing Certificate">
+  </div>
+</section>
+
+<!-- Contact / Order Form -->
+<section id="contact">
+  <h2>📝 Order Your Package</h2>
+  <p style="text-align:center; margin-bottom:20px;">Fill the form below. I will contact you on WhatsApp within 1 hour.</p>
+  
+  <form id="orderForm" onsubmit="submitForm(event)">
+    <label>Selected Package: *</label>
+    <select id="package" required>
+      <option value="">-- Select Package --</option>
+      <option value="Starter Pack - Rs. 1,500">Starter Pack - Rs. 1,500</option>
+      <option value="Business Pack - Rs. 3,000">Business Pack - Rs. 3,000</option>
+      <option value="Premium Pack - Rs. 5,000">Premium Pack - Rs. 5,000</option>
+      <option value="Custom Package">Custom Package (Discuss)</option>
+    </select>
+    
+    <label>Your Full Name: *</label>
+    <input type="text" id="name" required placeholder="e.g., Ram Sharma">
+    
+    <label>Business / Shop Name: *</label>
+    <input type="text" id="shopName" required placeholder="e.g., Sharma Mobile Shop">
+    
+    <label>Business Type: *</label>
+    <input type="text" id="businessType" required placeholder="e.g., Mobile Shop, Restaurant, Salon">
+    
+    <label>Your WhatsApp Number: *</label>
+    <input type="tel" id="phone" required placeholder="98XXXXXXXX">
+    
+    <label>Shop Address in Butwal: *</label>
+    <input type="text" id="address" required placeholder="e.g., Milan Chowk, Butwal-11">
+    
+    <label>📸 Photos:</label>
+    <p style="background:#fff3cd; padding:10px; border-radius:5px; font-size:0.9em;">
+      Please send your shop photo and your photo to my WhatsApp (9867199781) after submitting this form.
+    </p>
+    
+    <label>Additional Requirements / Message:</label>
+    <textarea id="message" rows="4" placeholder="Tell me what you need..."></textarea>
+    
+    <button type="submit" class="btn" style="background:#25d366; font-size:1.2em; padding:15px;">
+      📲 Submit & Send to WhatsApp
+    </button>
+  </form>
+</section>
+
+<!-- Footer -->
+<footer>
+  <h3>Contact Nishant Acharya</h3>
+  <div class="contact-info">
+    <a href="https://wa.me/9779867199781" class="whatsapp-btn">💬 WhatsApp: 9867199781</a>
+  </div>
+  <div style="margin-top:20px;">
+    <a href="tel:9867199781">📞 Call</a>
+    <a href="https://www.facebook.com/nishantacharya51" target="_blank">📘 Facebook</a>
+    <a href="https://www.instagram.com/nishantacharya51/" target="_blank">📸 Instagram</a>
+  </div>
+  <p style="margin-top:20px; font-size:0.9em;">© 2025 Nishant Acharya | Butwal, Nepal | All Rights Reserved</p>
+</footer>
+
+<!-- JavaScript for Expandable Services -->
+<script>
+  function toggleService(card) {
+    // Close all other cards first (optional - for cleaner look)
+    document.querySelectorAll('.service-card').forEach(c => {
+      if (c !== card) c.classList.remove('active');
+    });
+    
+    // Toggle clicked card
+    card.classList.toggle('active');
+  }
+  
+  function selectPackage(packageName) {
+    document.getElementById('package').value = packageName;
+  }
+</script>
+
+<!-- Firebase Scripts -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+  import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBuHcZKZ4dgUFG3GoLqJtFM2St6Ks4KyY8",
+    authDomain: "nishant-business-87165.firebaseapp.com",
+    projectId: "nishant-business-87165",
+    storageBucket: "nishant-business-87165.firebasestorage.app",
+    messagingSenderId: "169122646573",
+    appId: "1:169122646573:web:23c15ca3e9317d821206a4",
+    measurementId: "G-ZX5FE0DXB1"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  window.submitForm = async function(e) {
+    e.preventDefault();
+    
+    const submitBtn = e.target.querySelector('button');
+    submitBtn.disabled = true;
+    submitBtn.innerText = '⏳ Submitting...';
+
+    try {
+      const name = document.getElementById('name').value;
+      const shopName = document.getElementById('shopName').value;
+      const businessType = document.getElementById('businessType').value;
+      const phone = document.getElementById('phone').value;
+      const address = document.getElementById('address').value;
+      const packageType = document.getElementById('package').value;
+      const message = document.getElementById('message').value;
+
+      await addDoc(collection(db, "clients"), {
+        name, shopName, businessType, phone, address, 
+        package: packageType, message,
+        status: 'New',
+        tasks: {
+          googleBusiness: false,
+          whatsappBusiness: false,
+          posters: false,
+          facebookPage: false,
+          reviewQR: false,
+          payment: false
+        },
+        taskDates: {},
+        finished: false,
+        createdAt: serverTimestamp()
+      });
+
+      const waMessage = `🔔 *NEW ORDER FROM WEBSITE*%0A%0A` +
+        `📦 *Package:* ${packageType}%0A` +
+        `👤 *Name:* ${name}%0A` +
+        `🏪 *Shop:* ${shopName}%0A` +
+        `🏷️ *Business Type:* ${businessType}%0A` +
+        `📱 *Phone:* ${phone}%0A` +
+        `📍 *Address:* ${address}%0A` +
+        `💬 *Message:* ${message || 'N/A'}`;
+      
+      window.open(`https://wa.me/9779867199781?text=${waMessage}`, '_blank');
+      
+      alert('✅ Order submitted successfully! You will be redirected to WhatsApp.');
+      document.getElementById('orderForm').reset();
+      
+    } catch (error) {
+      console.error(error);
+      alert('❌ Error submitting form. Please try WhatsApp directly: 9867199781');
+    }
+    
+    submitBtn.disabled = false;
+    submitBtn.innerText = '📲 Submit & Send to WhatsApp';
+  };
+</script>
+
+</body>
+</html>
